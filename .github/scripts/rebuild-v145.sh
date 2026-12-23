@@ -33,7 +33,7 @@ s, n2 = re.subn(r"this\\.animationWatchdog = new Runnable\\(\\) \\{.*?this\\.f\\
 s, n3 = re.subn(r"PhotoEngine\\.this\\.worker\\.post\\(new Runnable\\(\\) \\{.*?this\\.f\\$0\\.lambda\\$onReceive\\$0\\(\\);.*?\\n\\s*\\}\\);", "PhotoEngine.this.worker.post(() -> AnonymousClass1.this.lambda$onReceive$0());", s, count=1, flags=re.S)
 s, n4 = re.subn(r"this\\.worker\\.post\\(new Runnable\\(\\) \\{.*?this\\.f\\$0\\.lambda\\$onCreate\\$2\\(\\);.*?\\n\\s*\\}\\);", "this.worker.post(() -> PhotoEngine.this.lambda$onCreate$2());", s, count=1, flags=re.S)
 s, n5 = re.subn(r"this\\.worker\\.post\\(new Runnable\\(\\) \\{.*?this\\.f\\$0\\.lambda\\$onDestroy\\$3\\(\\);.*?\\n\\s*\\}\\);", "this.worker.post(() -> PhotoEngine.this.lambda$onDestroy$3());", s, count=1, flags=re.S)
-if (n1,n2,n3,n4,n5)!==(1,1,1,1,1): raise SystemExit("synthetic callback patch mismatch "+str((n1,n2,n3,n4,n5)))
+if (n1,n2,n3,n4,n5) !=(1,1,1,1,1): raise SystemExit("synthetic callback patch mismatch "+str((n1,n2,n3,n4,n5)))
 
 marker = "        @Override // android.service.wallpaper.WallpaperService.Engine\n        public void onVisibilityChanged(boolean isVisible) {"
 touch = """        @Override
