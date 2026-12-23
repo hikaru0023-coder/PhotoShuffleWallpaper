@@ -5,14 +5,6 @@ mkdir -p app/src/main/java/com/light/photoshufflewallpaper app/src/main/res
 cp -R decoded/res/. app/src/main/res/
 cp decompiled/sources/com/light/photoshufflewallpaper/PhotoWallpaperService.java app/src/main/java/com/light/photoshufflewallpaper/
 cp decompiled/sources/com/light/photoshufflewallpaper/ImageFolder.java app/src/main/java/com/light/photoshufflewallpaper/
-cp decompiled/sources/com/light/photoshufflewallpaper/PhotoWallpaperService\$PhotoEngine\$\$ExternalSyntheticLambda0.java app/src/main/java/com/light/photoshufflewallpaper/ 2>/dev/null || true
-cp decompiled/sources/com/light/photoshufflewallpaper/PhotoWallpaperService\$PhotoEngine\$\$ExternalSyntheticLambda1.java app/src/main/java/com/light/photoshufflewallpaper/ 2>/dev/null || true
-cp decompiled/sources/com/light/photoshufflewallpaper/PhotoWallpaperService\$PhotoEngine\$\$ExternalSyntheticLambda0.java app/src/main/java/com/light/photoshufflewallpaper/ 2>/dev/null || true
-cp decompiled/sources/com/light/photoshufflewallpaper/PhotoWallpaperService\$PhotoEngine\$\$ExternalSyntheticLambda1.java app/src/main/java/com/light/photoshufflewallpaper/ 2>/dev/null || true
-cp decompiled/sources/com/light/photoshufflewallpaper/PhotoWallpaperService\$PhotoEngine\$\$ExternalSyntheticLambda0.java app/src/main/java/com/light/photoshufflewallpaper/ 2>/dev/null || true
-cp decompiled/sources/com/light/photoshufflewallpaper/PhotoWallpaperService\$PhotoEngine\$\$ExternalSyntheticLambda1.java app/src/main/java/com/light/photoshufflewallpaper/ 2>/dev/null || true
-cp decompiled/sources/com/light/photoshufflewallpaper/PhotoWallpaperService\$PhotoEngine\$\$ExternalSyntheticLambda0.java app/src/main/java/com/light/photoshufflewallpaper/ 2>/dev/null || true
-cp decompiled/sources/com/light/photoshufflewallpaper/PhotoWallpaperService\$PhotoEngine\$\$ExternalSyntheticLambda1.java app/src/main/java/com/light/photoshufflewallpaper/ 2>/dev/null || true
 cp decoded/AndroidManifest.xml app/src/main/AndroidManifest.xml
 python3 - <<'PY'
 from pathlib import Path
@@ -36,6 +28,8 @@ if old_listener not in s:
     raise SystemExit("Could not locate synthetic ImageDecoder listener")
 s = s.replace(old_listener, new_listener, 1)
 s = s.replace("private boolean animationActive;", "private boolean animationActive;\n        private float zoomScale = 1.0f;\n        private float panX = 0.0f;\n        private float panY = 0.0f;\n        private float pinchStartDistance = 0.0f;\n        private float pinchStartZoom = 1.0f;\n        private float pinchStartMidX = 0.0f;\n        private float pinchStartMidY = 0.0f;\n        private float pinchStartPanX = 0.0f;\n        private float pinchStartPanY = 0.0f;")
+s = s.replace("new PhotoWallpaperService$PhotoEngine$ExternalSyntheticLambda0(this)", "() -> redrawOrStart()")
+s = s.replace("new PhotoWallpaperService$PhotoEngine$ExternalSyntheticLambda1(this)", "() -> cancelTransition()")
 s = s.replace("super(PhotoWallpaperService.this);\n            this.random", "super(PhotoWallpaperService.this);\n            setTouchEventsEnabled(true);\n            this.random")
 marker = "        @Override // android.service.wallpaper.WallpaperService.Engine\n        public void onVisibilityChanged(boolean isVisible) {"
 touch = """        @Override
