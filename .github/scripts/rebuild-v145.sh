@@ -72,6 +72,7 @@ s = s.replace("float scale = Math.max(canvas.getWidth() / bitmap.getWidth(), can
 s = s.replace("float dx = ((canvas.getWidth() - (bitmap.getWidth() * scale)) / 2.0f) + offsetX;", "float dx = ((canvas.getWidth() - (bitmap.getWidth() * scale)) / 2.0f) + offsetX + panX;")
 s = s.replace("float dy = ((canvas.getHeight() - (bitmap.getHeight() * scale)) / 2.0f) + offsetY;", "float dy = ((canvas.getHeight() - (bitmap.getHeight() * scale)) / 2.0f) + offsetY + panY;")
 s = s.replace("this.transitionBitmap = nextBitmap;\n            this.transitionStartUptime", "this.transitionBitmap = nextBitmap;\n            this.zoomScale = 1.0f;\n            this.panX = 0.0f;\n            this.panY = 0.0f;\n            this.transitionStartUptime", 1)
+          s = s.replace("Bitmap oldBitmap = this.currentBitmap;\n            this.currentBitmap = nextBitmap;\n            if (oldBitmap", "Bitmap oldBitmap = this.currentBitmap;\n            this.currentBitmap = nextBitmap;\n            this.zoomScale = 1.0f;\n            this.panX = 0.0f;\n            this.panY = 0.0f;\n            if (oldBitmap", 1)
 p.write_text(s)
 
 p = Path("app/src/main/java/com/light/photoshufflewallpaper/MainActivity.java")
@@ -211,7 +212,7 @@ public class MainActivity extends Activity {
 
     private void chooseFolder() {
         Intent i=new Intent("android.intent.action.OPEN_DOCUMENT_TREE");
-        i.addFlags(193);
+        i.addFlags(195);
         startActivityForResult(i,PICK_FOLDER);
     }
 
@@ -262,7 +263,7 @@ public class MainActivity extends Activity {
         if(requestCode!=PICK_FOLDER || resultCode!=RESULT_OK || data==null || data.getData()==null) return;
         Uri uri=data.getData();
         try {
-            getContentResolver().takePersistableUriPermission(uri,1);
+            getContentResolver().takePersistableUriPermission(uri,data.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION));
             getSharedPreferences(PREFS,0).edit().putString(KEY_FOLDER,uri.toString()).apply();
             refreshSelection();
         } catch(SecurityException e) { Toast.makeText(this,"無法保留資料夾權限，請重新選擇",Toast.LENGTH_LONG).show(); }
