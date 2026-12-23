@@ -24,10 +24,17 @@ jobs:
           echo "path=$APK" >> "$GITHUB_OUTPUT"
           echo "Using $APK"
 
-      - name: Install analysis tools
+      - name: Install apktool and Java
         run: |
           sudo apt-get update
-          sudo apt-get install -y apktool jadx
+          sudo apt-get install -y apktool default-jre-headless unzip curl
+
+      - name: Install jadx from official release
+        run: |
+          curl -L --fail --retry 3 https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip -o /tmp/jadx.zip
+          sudo unzip -q /tmp/jadx.zip -d /opt/jadx
+          sudo ln -sf /opt/jadx/bin/jadx /usr/local/bin/jadx
+          jadx --version
 
       - name: Decode resources and manifest
         run: apktool d -f "${{ steps.apk.outputs.path }}" -o apktool-output
