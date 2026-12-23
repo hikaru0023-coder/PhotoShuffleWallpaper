@@ -1,0 +1,13 @@
+name: Workflow syntax check
+
+on:
+  push:
+    paths:
+      - ".github/workflows/workflow-syntax-check.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify workflow
+        run: echo "GitHub Actions workflow parsed successfully"
