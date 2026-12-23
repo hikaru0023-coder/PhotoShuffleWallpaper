@@ -11,22 +11,18 @@ from pathlib import Path
 p = Path("app/src/main/java/com/light/photoshufflewallpaper/PhotoWallpaperService.java")
 s = p.read_text()
 s = s.replace("import android.view.Choreographer;", "import android.view.Choreographer;\nimport android.view.MotionEvent;")
-old_listener = """return ImageDecoder.decodeBitmap(source, new ImageDecoder.OnHeaderDecodedListener() { // from class: com.light.photoshufflewallpaper.PhotoWallpaperService$PhotoEngine$ExternalSyntheticLambda4
-                @Override // android.graphics.ImageDecoder.OnHeaderDecodedListener
-                public final void onHeaderDecoded(ImageDecoder imageDecoder, ImageDecoder.ImageInfo imageInfo, ImageDecoder.Source source2) {
-                    PhotoWallpaperService.PhotoEngine.lambda$decode$4(targetWidth, targetHeight, imageDecoder, imageInfo, source2);
-                }
-            });"""
+import re
+pattern = r"return ImageDecoder\\.decodeBitmap\\(source, new ImageDecoder\\.OnHeaderDecodedListener\\(\\)\\s*\\{.*?\\}\\s*\\}\\s*\\);"
 new_listener = """return ImageDecoder.decodeBitmap(source, (imageDecoder, imageInfo, source2) -> {
-                int width = imageInfo.getSize().getWidth();
-                int height = imageInfo.getSize().getHeight();
-                float scale = Math.min(1.0f, Math.max(targetWidth / (float) width, targetHeight / (float) height));
-                imageDecoder.setTargetSize(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
-                imageDecoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
-            });"""
-if old_listener not in s:
-    raise SystemExit("Could not locate synthetic ImageDecoder listener")
-s = s.replace(old_listener, new_listener, 1)
+    int width = imageInfo.getSize().getWidth();
+    int height = imageInfo.getSize().getHeight();
+    float scale = Math.min(1.0f, Math.max(targetWidth / (float) width, targetHeight / (float) height));
+    imageDecoder.setTargetSize(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)));
+    imageDecoder.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
+});"""
+s, replacements = re.subn(pattern, new_listener, s, count=1, flags=re.S)
+if replacements != 1:
+    raise SystemExit("Could not patch ImageDecoder listener")
 s = s.replace("private boolean animationActive;", "private boolean animationActive;\n        private float zoomScale = 1.0f;\n        private float panX = 0.0f;\n        private float panY = 0.0f;\n        private float pinchStartDistance = 0.0f;\n        private float pinchStartZoom = 1.0f;\n        private float pinchStartMidX = 0.0f;\n        private float pinchStartMidY = 0.0f;\n        private float pinchStartPanX = 0.0f;\n        private float pinchStartPanY = 0.0f;")
 s = s.replace("new PhotoWallpaperService$PhotoEngine$ExternalSyntheticLambda0(this)", "() -> redrawOrStart()")
 s = s.replace("new PhotoWallpaperService$PhotoEngine$ExternalSyntheticLambda1(this)", "() -> cancelTransition()")
