@@ -1,0 +1,43 @@
+name: Analyze v1.4.4 APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Locate APK
+        run: |
+          test -f PhotoShuffleWallpaper-v1.4.4.apk || {
+            echo "Upload PhotoShuffleWallpaper-v1.4.4.apk to the repository root first."
+            exit 1
+          }
+
+      - name: Install analysis tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y apktool jadx
+
+      - name: Decode resources and manifest
+        run: apktool d -f PhotoShuffleWallpaper-v1.4.4.apk -o apktool-output
+
+      - name: Decompile DEX to Java-like source
+        run: jadx --show-bad-code -d jadx-output PhotoShuffleWallpaper-v1.4.4.apk
+
+      - name: Package analysis output
+        run: |
+          zip -qr PhotoShuffleWallpaper-v1.4.4-analysis.zip apktool-output jadx-output
+
+      - name: Upload analysis artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhotoShuffleWallpaper-v1.4.4-analysis
+          path: PhotoShuffleWallpaper-v1.4.4-analysis.zip
+          retention-days: 7
