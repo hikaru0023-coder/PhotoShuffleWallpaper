@@ -89,38 +89,38 @@ jobs:
           s = s.replace("super(PhotoWallpaperService.this);\n            this.random", "super(PhotoWallpaperService.this);\n            setTouchEventsEnabled(true);\n            this.random")
           marker = "        @Override // android.service.wallpaper.WallpaperService.Engine\n        public void onVisibilityChanged(boolean isVisible) {"
           touch = """        @Override
-        public void onTouchEvent(MotionEvent event) {
-            super.onTouchEvent(event);
-            int action = event.getActionMasked();
-            if (action == MotionEvent.ACTION_POINTER_DOWN && event.getPointerCount() >= 2) {
-                float x1 = event.getX(0), y1 = event.getY(0);
-                float x2 = event.getX(1), y2 = event.getY(1);
-                pinchStartDistance = (float) Math.hypot(x2 - x1, y2 - y1);
-                pinchStartZoom = zoomScale;
-                pinchStartMidX = (x1 + x2) * 0.5f;
-                pinchStartMidY = (y1 + y2) * 0.5f;
-                pinchStartPanX = panX;
-                pinchStartPanY = panY;
-            } else if (action == MotionEvent.ACTION_MOVE && event.getPointerCount() >= 2 && pinchStartDistance > 0.0f) {
-                float x1 = event.getX(0), y1 = event.getY(0);
-                float x2 = event.getX(1), y2 = event.getY(1);
-                float distance = (float) Math.hypot(x2 - x1, y2 - y1);
-                float midX = (x1 + x2) * 0.5f;
-                float midY = (y1 + y2) * 0.5f;
-                zoomScale = Math.max(1.0f, Math.min(4.0f, pinchStartZoom * distance / pinchStartDistance));
-                panX = pinchStartPanX + midX - pinchStartMidX;
-                panY = pinchStartPanY + midY - pinchStartMidY;
-                if (worker != null) {
-                    worker.post(() -> {
-                        if (visible && currentBitmap != null && !currentBitmap.isRecycled()) drawBitmap(currentBitmap);
-                    });
-                }
-            } else if (action == MotionEvent.ACTION_POINTER_UP || action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
-                pinchStartDistance = 0.0f;
-            }
-        }
-
-"""
+          public void onTouchEvent(MotionEvent event) {
+              super.onTouchEvent(event);
+              int action = event.getActionMasked();
+              if (action == MotionEvent.ACTION_POINTER_DOWN && event.getPointerCount() >= 2) {
+                  float x1 = event.getX(0), y1 = event.getY(0);
+                  float x2 = event.getX(1), y2 = event.getY(1);
+                  pinchStartDistance = (float) Math.hypot(x2 - x1, y2 - y1);
+                  pinchStartZoom = zoomScale;
+                  pinchStartMidX = (x1 + x2) * 0.5f;
+                  pinchStartMidY = (y1 + y2) * 0.5f;
+                  pinchStartPanX = panX;
+                  pinchStartPanY = panY;
+              } else if (action == MotionEvent.ACTION_MOVE && event.getPointerCount() >= 2 && pinchStartDistance > 0.0f) {
+                  float x1 = event.getX(0), y1 = event.getY(0);
+                  float x2 = event.getX(1), y2 = event.getY(1);
+                  float distance = (float) Math.hypot(x2 - x1, y2 - y1);
+                  float midX = (x1 + x2) * 0.5f;
+                  float midY = (y1 + y2) * 0.5f;
+                  zoomScale = Math.max(1.0f, Math.min(4.0f, pinchStartZoom * distance / pinchStartDistance));
+                  panX = pinchStartPanX + midX - pinchStartMidX;
+                  panY = pinchStartPanY + midY - pinchStartMidY;
+                  if (worker != null) {
+                      worker.post(() -> {
+                          if (visible && currentBitmap != null && !currentBitmap.isRecycled()) drawBitmap(currentBitmap);
+                      });
+                  }
+              } else if (action == MotionEvent.ACTION_POINTER_UP || action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                  pinchStartDistance = 0.0f;
+              }
+          }
+  
+  """
           if marker not in s:
               raise SystemExit("Could not locate onVisibilityChanged insertion point")
           s = s.replace(marker, touch + marker, 1)
