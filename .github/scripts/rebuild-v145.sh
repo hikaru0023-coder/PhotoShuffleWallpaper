@@ -12,7 +12,7 @@ p = Path("app/src/main/java/com/light/photoshufflewallpaper/PhotoWallpaperServic
 s = p.read_text()
 s = s.replace("import android.view.Choreographer;", "import android.view.Choreographer;\nimport android.view.MotionEvent;")
 import re
-pattern = r"return ImageDecoder\\.decodeBitmap\\(source, new ImageDecoder\\.OnHeaderDecodedListener\\(\\)\\s*\\{.*?\\}\\s*\\}\\s*\\);"
+pattern = r"return ImageDecoder\.decodeBitmap\(source, new ImageDecoder\.OnHeaderDecodedListener\(\)\s*\{.*?\}\s*\}\s*\);"
 new_listener = """return ImageDecoder.decodeBitmap(source, (imageDecoder, imageInfo, source2) -> {
     int width = imageInfo.getSize().getWidth();
     int height = imageInfo.getSize().getHeight();
