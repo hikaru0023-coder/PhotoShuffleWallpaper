@@ -186,7 +186,7 @@ public class MainActivity extends Activity {
         applyButton = button("預覽並套用桌布");
         applyButton.setOnClickListener(v->openWallpaperPreview());
         root.addView(applyButton,params(-1,dp(52),0,0,0,18));
-        TextView note = text("使用說明\n• 可選擇每 6、8 或 10 秒切換照片\n• 支援所選資料夾及子資料夾內的圖片\n• 可選擇 90fps 或 120fps；實際幀率依手機螢幕與系統限制\n• 可在桌布支援觸控的情況下雙指縮放及移動照片\n• 在照片管理中長按照片可刪除，刪除前會再次確認\n• 保持亮屏只在桌布可見時生效；離開桌面後自動釋放",14,Color.rgb(73,69,79));
+        TextView note = text("使用說明\\n• 可選擇每 6、8 或 10 秒切換照片\\n• 支援所選資料夾及子資料夾內的圖片\\n• 可選擇 90fps 或 120fps；實際幀率依手機螢幕與系統限制\\n• 可在桌布支援觸控的情況下雙指縮放及移動照片\\n• 在照片管理中長按照片可刪除，刪除前會再次確認\\n• 保持亮屏只在桌布可見時生效；離開桌面後自動釋放",14,Color.rgb(73,69,79));
         note.setLineSpacing(0,1.25f);
         root.addView(note);
         ScrollView scroll = new ScrollView(this);
