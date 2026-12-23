@@ -2,6 +2,9 @@ name: Build PhotoShuffleWallpaper v1.4.5
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/build-v1.4.5.yml"
 
 permissions:
   contents: read
