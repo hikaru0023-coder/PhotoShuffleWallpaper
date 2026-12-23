@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Verify workflow
-        run: echo "GitHub Actions workflow parsed successfully"
+        run: echo "GitHub Actions workflow parsed successfully - v2"
