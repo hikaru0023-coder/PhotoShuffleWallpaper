@@ -13,12 +13,16 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Locate APK
+      - name: Locate uploaded APK
+        id: apk
         run: |
-          test -f PhotoShuffleWallpaper-v1.4.4.apk || {
-            echo "Upload PhotoShuffleWallpaper-v1.4.4.apk to the repository root first."
+          APK="$(find . -maxdepth 1 -type f -iname 'PhotoShuffleWallpaper-v1.4.4*.apk' -print -quit)"
+          if [ -z "$APK" ]; then
+            echo "No PhotoShuffleWallpaper v1.4.4 APK found in repository root."
             exit 1
-          }
+          fi
+          echo "path=$APK" >> "$GITHUB_OUTPUT"
+          echo "Using $APK"
 
       - name: Install analysis tools
         run: |
@@ -26,14 +30,13 @@ jobs:
           sudo apt-get install -y apktool jadx
 
       - name: Decode resources and manifest
-        run: apktool d -f PhotoShuffleWallpaper-v1.4.4.apk -o apktool-output
+        run: apktool d -f "${{ steps.apk.outputs.path }}" -o apktool-output
 
       - name: Decompile DEX to Java-like source
-        run: jadx --show-bad-code -d jadx-output PhotoShuffleWallpaper-v1.4.4.apk
+        run: jadx --show-bad-code -d jadx-output "${{ steps.apk.outputs.path }}"
 
       - name: Package analysis output
-        run: |
-          zip -qr PhotoShuffleWallpaper-v1.4.4-analysis.zip apktool-output jadx-output
+        run: zip -qr PhotoShuffleWallpaper-v1.4.4-analysis.zip apktool-output jadx-output
 
       - name: Upload analysis artifact
         uses: actions/upload-artifact@v4
