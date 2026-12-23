@@ -120,7 +120,7 @@ jobs:
               }
           }
   
-  """
+          """
           if marker not in s:
               raise SystemExit("Could not locate onVisibilityChanged insertion point")
           s = s.replace(marker, touch + marker, 1)
