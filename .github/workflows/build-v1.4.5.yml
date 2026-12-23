@@ -63,3 +63,4 @@ jobs:
           name: PhotoShuffleWallpaper-v1.4.5-debug
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
+
