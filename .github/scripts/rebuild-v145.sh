@@ -77,6 +77,11 @@ s = s.replace("float dx = ((canvas.getWidth() - (bitmap.getWidth() * scale)) / 2
 s = s.replace("float dy = ((canvas.getHeight() - (bitmap.getHeight() * scale)) / 2.0f) + offsetY;", "float dy = ((canvas.getHeight() - (bitmap.getHeight() * scale)) / 2.0f) + offsetY + panY;")
 s = s.replace("this.transitionBitmap = nextBitmap;\n            this.transitionStartUptime", "this.transitionBitmap = nextBitmap;\n            this.zoomScale = 1.0f;\n            this.panX = 0.0f;\n            this.panY = 0.0f;\n            this.transitionStartUptime", 1)
 s = s.replace("Bitmap oldBitmap = this.currentBitmap;\n            this.currentBitmap = nextBitmap;\n            if (oldBitmap", "Bitmap oldBitmap = this.currentBitmap;\n            this.currentBitmap = nextBitmap;\n            this.zoomScale = 1.0f;\n            this.panX = 0.0f;\n            this.panY = 0.0f;\n            if (oldBitmap", 1)
+s = s.replace("lambda$new$0", "onVsyncWatchdogTimeout")
+s = s.replace("lambda$new$1", "onAnimationWatchdogTimeout")
+s = s.replace("lambda$onReceive$0", "handleScreenOn")
+s = s.replace("lambda$onCreate$2", "initializeChoreographer")
+s = s.replace("lambda$onDestroy$3", "cleanupEngine")
 p.write_text(s)
 
 p = Path("app/src/main/java/com/light/photoshufflewallpaper/MainActivity.java")
