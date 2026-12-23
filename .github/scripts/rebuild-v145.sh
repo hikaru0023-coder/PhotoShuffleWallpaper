@@ -24,8 +24,8 @@ s, replacements = re.subn(pattern, new_listener, s, count=1, flags=re.S)
 if replacements != 1:
     raise SystemExit("Could not patch ImageDecoder listener")
 s = s.replace("private boolean animationActive;", "private boolean animationActive;\n        private float zoomScale = 1.0f;\n        private float panX = 0.0f;\n        private float panY = 0.0f;\n        private float pinchStartDistance = 0.0f;\n        private float pinchStartZoom = 1.0f;\n        private float pinchStartMidX = 0.0f;\n        private float pinchStartMidY = 0.0f;\n        private float pinchStartPanX = 0.0f;\n        private float pinchStartPanY = 0.0f;")
-s = re.sub(r"new PhotoWallpaperService\\$PhotoEngine\\$\\$?ExternalSyntheticLambda0\\(this\\)", "() -> redrawOrStart()", s)
-s = re.sub(r"new PhotoWallpaperService\\$PhotoEngine\\$\\$?ExternalSyntheticLambda1\\(this\\)", "() -> cancelTransition()", s)
+s = re.sub(r"new PhotoWallpaperService\$PhotoEngine\$\$?ExternalSyntheticLambda0\(this\)", "() -> redrawOrStart()", s)
+s = re.sub(r"new PhotoWallpaperService\$PhotoEngine\$\$?ExternalSyntheticLambda1\(this\)", "() -> cancelTransition()", s)
 s = s.replace("super(PhotoWallpaperService.this);\n            this.random", "super(PhotoWallpaperService.this);\n            setTouchEventsEnabled(true);\n            this.random")
 marker = "        @Override // android.service.wallpaper.WallpaperService.Engine\n        public void onVisibilityChanged(boolean isVisible) {"
 touch = """        @Override
